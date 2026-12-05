@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Cancel study session{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+  <h2>Cancel study session</h2>
+  {% if study_session %}
+    <p>Cancel <strong>{{ study_session[2] }}: {{ study_session[1] }}</strong> on {{ study_session[3].strftime('%b %d, %Y at %I:%M %p') }}?</p>
+    <p>The session and its participants will remain in the database, but nobody else can join it.</p>
+    <form method="post" action="{{ url_for('cancel_session', session_id=study_session[0]) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Confirm cancellation</button>
+    </form>
+  {% endif %}
+{% endblock %}
