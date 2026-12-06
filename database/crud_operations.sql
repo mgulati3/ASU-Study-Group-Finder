@@ -41,6 +41,7 @@ VALUES
     (5, 4, CURRENT_TIMESTAMP AT TIME ZONE 'America/Phoenix')
 RETURNING *;
 
+
 -- 1C: INSERT after
 -- Expect Riley (4), Maya (2), and Sam (5). Keep Sam's join_time for step 3A.
 SELECT p.student_id, s.name, p.session_id, p.join_time
