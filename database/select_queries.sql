@@ -21,7 +21,7 @@ ORDER BY ss.start_time, ss.session_id;
 
 -- Query 2: Summarize session capacity and joining availability.
 -- LEFT JOIN retains sessions even if they have no participation rows.
--- Count student IDs so empty sessions show 0 participants
+-- Count student IDs so empty sessions show zero participants.
 -- Cancellation takes priority over capacity; started sessions are also closed.
 -- Compare start times in Arizona local time.
 SELECT
