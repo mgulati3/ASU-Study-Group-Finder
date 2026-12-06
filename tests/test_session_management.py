@@ -16,6 +16,9 @@ class SessionManagementTests(unittest.TestCase):
     def setUpClass(cls):
         application.app.config.update(TESTING=True)
         with connect_db() as connection:
+            (database_name,) = connection.execute("SELECT current_database()").fetchone()
+            if database_name != "asu_study_group_finder_phase03_test":
+                raise RuntimeError("Session management tests require the separate Phase 03 test database.")
             cls.baseline_counts = tuple(
                 connection.execute(f"SELECT COUNT(*) FROM public.{table}").fetchone()[0]
                 for table in (

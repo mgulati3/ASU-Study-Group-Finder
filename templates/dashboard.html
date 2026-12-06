@@ -10,6 +10,21 @@
   </form>
   <p><a class="button-link" href="{{ url_for('create_session') }}">Create study session</a></p>
 
+  {% if student_name %}
+    <section aria-labelledby="enrolled-heading">
+      <h2 id="enrolled-heading">My enrolled courses</h2>
+      {% if enrolled_courses %}
+        <ul>
+          {% for course_code, course_title in enrolled_courses %}
+            <li>{{ course_code }} — {{ course_title }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>You are not enrolled in any courses.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+
   <section aria-labelledby="joined-heading">
     <h2 id="joined-heading">My joined sessions</h2>
     <div class="session-list">
@@ -23,11 +38,37 @@
 
   <section aria-labelledby="all-heading">
     <h2 id="all-heading">All study sessions</h2>
+    {% if filter_error %}
+      <p class="error" role="alert">{{ filter_error }}</p>
+    {% endif %}
+    {% if courses %}
+      <form class="course-filter" method="get" action="{{ url_for('dashboard') }}">
+        <label for="course">Course</label>
+        <select id="course" name="course">
+          <option value=""{% if selected_course is none %} selected{% endif %}>All courses</option>
+          {% for course_id, course_code, course_title in courses %}
+            <option value="{{ course_id }}"{% if course_id == selected_course %} selected{% endif %}>
+              {{ course_code }} — {{ course_title }}
+            </option>
+          {% endfor %}
+        </select>
+        <div>
+          <button type="submit">Apply filter</button>
+          {% if selected_course is not none %}
+            <a href="{{ url_for('dashboard') }}">Clear filter</a>
+          {% endif %}
+        </div>
+      </form>
+    {% endif %}
     <div class="session-list">
-      {% for study_session in sessions %}
+      {% for study_session in all_sessions %}
         {% include "_session_card.html" %}
       {% else %}
-        <p>No study sessions are available.</p>
+        {% if selected_course is defined and selected_course is not none %}
+          <p>No study sessions are available for this course.</p>
+        {% else %}
+          <p>No study sessions are available.</p>
+        {% endif %}
       {% endfor %}
     </div>
   </section>

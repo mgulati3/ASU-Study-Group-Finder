@@ -91,6 +91,15 @@ button {
   display: inline-grid;
 }
 
+.course-filter {
+  margin-bottom: 1rem;
+}
+
+.course-filter a {
+  margin-inline-start: 0.75rem;
+  color: var(--maroon);
+}
+
 .session-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));

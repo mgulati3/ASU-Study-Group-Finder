@@ -214,12 +214,45 @@ def login():
 @app.get("/dashboard")
 @login_required
 def dashboard():
+    student_id = session["student_id"]
+    course_values = request.args.getlist("course")
+    selected_course = None
+    filter_error = None
+
     try:
         with connect_db() as connection:
             student = connection.execute(
                 "SELECT name FROM public.students WHERE student_id = %s",
-                (session["student_id"],),
+                (student_id,),
             ).fetchone()
+            if student is None:
+                session.clear()
+                return redirect(url_for("login"))
+
+            courses = connection.execute(
+                """
+                SELECT course_id, course_code, course_title
+                FROM public.courses
+                ORDER BY course_code
+                """
+            ).fetchall()
+            course_ids = {str(course_id): course_id for course_id, _, _ in courses}
+            if course_values and course_values != [""]:
+                if len(course_values) == 1:
+                    selected_course = course_ids.get(course_values[0])
+                if selected_course is None:
+                    filter_error = "Choose a valid course from the list. Showing all courses."
+
+            enrolled_courses = connection.execute(
+                """
+                SELECT c.course_code, c.course_title
+                FROM public.enrollments AS e
+                JOIN public.courses AS c ON c.course_id = e.course_id
+                WHERE e.student_id = %s
+                ORDER BY c.course_code
+                """,
+                (student_id,),
+            ).fetchall()
             sessions = connection.execute(
                 f"""
                 SELECT
@@ -241,26 +274,36 @@ def dashboard():
                         FROM public.enrollments AS e
                         WHERE e.student_id = %s AND e.course_id = ss.course_id
                     ) AS is_enrolled,
-                    ss.start_time <= {ARIZONA_NOW_SQL} AS has_started
+                    ss.start_time <= {ARIZONA_NOW_SQL} AS has_started,
+                    ss.course_id
                 FROM public.study_sessions AS ss
                 JOIN public.courses AS c ON c.course_id = ss.course_id
                 JOIN public.students AS organizer ON organizer.student_id = ss.organizer_id
                 JOIN public.locations AS l ON l.location_id = ss.location_id
                 LEFT JOIN public.participations AS p ON p.session_id = ss.session_id
                 GROUP BY ss.session_id, c.course_code, organizer.name, l.location_id
+                HAVING %s::integer IS NULL OR ss.course_id = %s OR BOOL_OR(p.student_id = %s)
                 ORDER BY ss.start_time, ss.session_id
                 """,
-                (session["student_id"], session["student_id"], session["student_id"]),
+                (student_id, student_id, student_id, selected_course, selected_course, student_id),
             ).fetchall()
     except (psycopg.Error, RuntimeError):
-        app.logger.warning("Dashboard student lookup failed.")
+        app.logger.warning("Dashboard lookup failed.")
         return render_template("dashboard.html", error=DATABASE_UNAVAILABLE), 503
 
-    if student is None:
-        session.clear()
-        return redirect(url_for("login"))
-
-    return render_template("dashboard.html", student_name=student[0], sessions=sessions)
+    all_sessions = [
+        row for row in sessions if selected_course is None or row[15] == selected_course
+    ]
+    return render_template(
+        "dashboard.html",
+        student_name=student[0],
+        sessions=sessions,
+        all_sessions=all_sessions,
+        courses=courses,
+        selected_course=selected_course,
+        filter_error=filter_error,
+        enrolled_courses=enrolled_courses,
+    )
 
 
 @app.route("/sessions/create", methods=["GET", "POST"])

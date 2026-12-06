@@ -5,7 +5,15 @@
     {{ study_session[4] }}{% if study_session[5] %}, {{ study_session[5] }}{% endif %}<br>
     Organized by {{ study_session[3] }}
   </p>
-  <p>{{ study_session[9] }} / {{ study_session[8] }} participants</p>
+  <p>
+    {{ study_session[9] }} / {{ study_session[8] }} participants<br>
+    {% if study_session[10] == 'cancelled' or study_session[14] %}
+      {% set available_places = 0 %}
+    {% else %}
+      {% set available_places = [study_session[8] - study_session[9], 0] | max %}
+    {% endif %}
+    {{ available_places }} available {{ 'place' if available_places == 1 else 'places' }}
+  </p>
 
   {% if study_session[12] and study_session[10] == 'active' %}
     <div class="session-actions">
