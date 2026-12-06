@@ -2,8 +2,8 @@
 -- Use database asu_study_group_finder in pgAdmin.
 -- Run one section at a time, in order.
 -- Verify each result before continuing; stop if anything differs from expectations.
--- Each INSERT, UPDATE, and DELETE must affect exactly one row.
--- Check pgAdmin Messages and the returned row before continuing.
+-- Each INSERT, UPDATE and DELETE must affect exactly one row.
+-- Check pgAdmin Messages and the returned row before continuing
 -- Check the business rules before each write.
 -- Ensure no other users or applications change the data during this demonstration.
 
@@ -28,7 +28,7 @@ LEFT JOIN participations AS p ON p.session_id = ss.session_id
 WHERE ss.session_id = 4
 GROUP BY ss.session_id, c.course_code;
 
--- Expect zero rows: Sam must not already be participating.
+-- Expect 0 rows: Sam must not already be participating.
 SELECT student_id, session_id, join_time
 FROM participations
 WHERE student_id = 5 AND session_id = 4;
@@ -48,6 +48,7 @@ FROM participations AS p
 JOIN students AS s ON s.student_id = p.student_id
 WHERE p.session_id = 4
 ORDER BY p.student_id;
+
 
 -- Expect participant_count=3.
 SELECT COUNT(*) AS participant_count
@@ -77,7 +78,7 @@ WHERE session_id = 3;
 
 -- 3A: DELETE before
 -- First confirm 1B succeeded and 1C showed exactly three participants.
--- Expect Sam's membership, the same join_time returned by 1B, and
+-- Expect Sam's membership, the same join_time returned by 1B and
 -- is_organizer=false. Stop if Sam is missing, is the organizer, or differs.
 SELECT p.student_id, s.name, p.session_id, p.join_time,
        p.student_id = ss.organizer_id AS is_organizer
@@ -94,7 +95,7 @@ WHERE student_id = 5
 RETURNING *;
 
 -- 3C: DELETE after
--- Expect only Maya (2) and Riley (4); Sam (5) must be absent.
+-- Expect only Maya (2) and Riley (4); Sam (5) must be absent
 SELECT p.student_id, s.name, p.session_id, p.join_time
 FROM participations AS p
 JOIN students AS s ON s.student_id = p.student_id
