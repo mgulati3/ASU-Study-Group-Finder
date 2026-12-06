@@ -1,35 +1,42 @@
 # ASU Study-Group Finder
 
-A CSE 412 web application for ASU students to find and organize course study groups. The app uses Flask, PostgreSQL, HTML, and CSS.
+## Project Overview
 
-The app supports student login, a protected dashboard, logout, joining and leaving sessions, and organizer session creation, editing, and cancellation. Browsing and filtering sessions and viewing courses and availability are under development.
+ASU Study-Group Finder is our CSE 412 Phase 03 project. It helps students find study sessions for their courses and organize their own study groups.
 
-## 1. Install the required software
+## Team Members
 
-Use Git, Python 3.13, PostgreSQL 18, and pgAdmin 4. Start PostgreSQL before restoring the database or running Flask.
+- **Manan Gulati** — Flask and database setup, student login and logout, integration, and final UI updates.
+- **Japjot Singh** — Joining and leaving sessions and viewing joined sessions.
+- **Ramneek Kaur** — Creating, editing, and cancelling study sessions.
+- **Anushvi Arora** — Browsing and filtering sessions, showing availability, and listing enrolled courses.
 
-## 2. Clone the repository
+## Features
 
-Clone the repository from GitHub.
+- Sign in and out of a student account.
+- Browse sessions by course and see participant counts and open places.
+- View enrolled courses and joined sessions.
+- Create a session for an enrolled course. Organizers can edit or cancel their own sessions.
+- Join eligible sessions with room left or leave sessions you joined.
+
+## Technologies Used
+
+Python 3.13, Flask, PostgreSQL 18, HTML, CSS, and Jinja. The app uses Psycopg to connect to PostgreSQL, bcrypt to verify passwords, and python-dotenv to load local settings.
+
+## Database
+
+The six tables are `students` for accounts, `courses` for the course catalog, `locations` for meeting places, `enrollments` for student-course links, `study_sessions` for session details, and `participations` for session membership.
+
+## Setup Instructions
+
+Install Git, Python 3.13, PostgreSQL 18, and pgAdmin 4. Start PostgreSQL, then clone the project.
 
 ```sh
 git clone https://github.com/mgulati3/ASU-Study-Group-Finder.git
 cd ASU-Study-Group-Finder
 ```
 
-## 3. Restore the database in pgAdmin
-
-Get `asu_study_group_finder_phase03.backup` from the team’s private share. The backup contains the complete Phase 03 database and the demo accounts.
-
-1. Connect pgAdmin to your local PostgreSQL 18 server.
-2. Under **Databases**, create an empty database named `asu_study_group_finder_phase03`.
-3. Right-click that database and choose **Restore**. Select **Custom or tar** and choose the backup file.
-4. In the restore options, enable **No owner** and **No privileges** (shown as **Owner** and **Privileges** under **Do not save** in some versions). Run the restore.
-5. Refresh **Schemas → public → Tables** and confirm that six tables are present.
-
-## 4. Create a virtual environment and install dependencies
-
-Run the commands for your platform from the repository root.
+Get `asu_study_group_finder_phase03.backup` from the team’s private share. In pgAdmin, create an empty database named `asu_study_group_finder_phase03`. Right-click it and choose **Restore**, select **Custom or tar** and the backup file, then enable **No owner** and **No privileges** in the restore options. Refresh **Schemas → public → Tables** after the restore and check that all six tables are present.
 
 **macOS**
 
@@ -49,27 +56,44 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Open `.env`. Set `FLASK_SECRET_KEY` to the generated value and keep `PGDATABASE=asu_study_group_finder_phase03`. Use `PGHOST=127.0.0.1` for a TCP connection on either platform, or keep `PGHOST=/tmp` for a macOS installation that uses that socket directory. Set `PGPORT` to your server’s port and add `PGUSER` with your local PostgreSQL role. If your server requires a password, configure your local PostgreSQL password file or add `PGPASSWORD` to your ignored `.env`. Keep `.env` private.
+In `.env`, paste the generated value into `FLASK_SECRET_KEY` and keep `PGDATABASE=asu_study_group_finder_phase03`. Set `PGHOST=127.0.0.1` for TCP, or keep `PGHOST=/tmp` on macOS if PostgreSQL uses that socket directory. Set `PGPORT` and `PGUSER` for your local server. If it requires a password, use your PostgreSQL password file or add `PGPASSWORD` to your private `.env`.
 
-## 5. Start Flask and sign in
+## Running the Application
+
+On macOS, run `.venv/bin/python app.py`. In Windows PowerShell, run `.\.venv\Scripts\python.exe app.py`. Open [the login page](http://127.0.0.1:5000/login).
+
+## Demo Accounts
+
+Both synthetic accounts are included in the backup. Their shared demo password is `StudyDemo412!`.
+
+| Student | Email |
+|---|---|
+| Avery Chen | `cse412.demo.student01@asu.edu` |
+| Sam Rivera | `cse412.demo.student05@asu.edu` |
+
+## Testing
+
+All 18 manual checks and all six automated integration tests passed.
+
+For automated tests, create a separate empty database named `asu_study_group_finder_phase03_test` and restore the same backup into it. The tests write temporary records, so point them at this database. The suite checks the connected database name before it writes.
 
 **macOS**
 
 ```sh
-.venv/bin/python app.py
+PGDATABASE=asu_study_group_finder_phase03_test .venv/bin/python -m unittest discover -s tests -v
 ```
 
 **Windows PowerShell**
 
 ```powershell
-.\.venv\Scripts\python.exe app.py
+.\.venv\Scripts\python.exe -m pip install tzdata
+$env:PGDATABASE = "asu_study_group_finder_phase03_test"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Remove-Item Env:PGDATABASE
 ```
 
-Open [the login page](http://127.0.0.1:5000/login). After signing in, the app opens the [dashboard](http://127.0.0.1:5000/dashboard).
+The Windows test command installs time zone data used by the test suite.
 
-| Synthetic account | Email | Demo password |
-|---|---|---|
-| Avery Chen | `cse412.demo.student01@asu.edu` | `StudyDemo412!` |
-| Sam Rivera | `cse412.demo.student05@asu.edu` | `StudyDemo412!` |
+## Screenshots
 
-The shared Phase 03 backup already includes both demo accounts. If you need to reinitialize them on your local Phase 03 database, run `setup_demo_accounts.py` with the virtual environment’s Python and enter the demo password at both prompts.
+[All screenshots](screenshots/) · [Avery’s dashboard](screenshots/03_avery_dashboard.png) · [Course filter](screenshots/05_course_filter.png) · [Session created](screenshots/09_session_created.png)
