@@ -2,7 +2,7 @@
 
 A CSE 412 web application for ASU students to find and organize course study groups. The app uses Flask, PostgreSQL, HTML, and CSS.
 
-**Phase 03 Parts 1–3 are complete.** The app supports student login, a protected dashboard, and logout. Browsing and filtering sessions, viewing courses and availability, and creating, joining, editing, cancelling, and leaving sessions are under development.
+The app supports student login, a protected dashboard, logout, joining and leaving sessions, and organizer session creation, editing, and cancellation. Browsing and filtering sessions and viewing courses and availability are under development.
 
 ## 1. Install the required software
 

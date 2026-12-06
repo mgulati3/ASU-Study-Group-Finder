@@ -48,7 +48,9 @@ label {
   font-weight: 600;
 }
 
-input:not([type="hidden"]) {
+input:not([type="hidden"]),
+select,
+textarea {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0.65rem 0.75rem;
@@ -67,6 +69,22 @@ button {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.3rem;
+  color: white;
+  background: var(--maroon);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button-link.secondary {
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
+  background: white;
 }
 
 .compact-form {
@@ -92,6 +110,17 @@ button {
 
 .session-status {
   font-weight: 600;
+}
+
+.session-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.error ul {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
 button.secondary {

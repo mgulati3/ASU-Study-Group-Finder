@@ -7,6 +7,15 @@
   </p>
   <p>{{ study_session[9] }} / {{ study_session[8] }} participants</p>
 
+  {% if study_session[12] and study_session[10] == 'active' %}
+    <div class="session-actions">
+      {% if not study_session[14] %}
+        <a class="button-link secondary" href="{{ url_for('edit_session', session_id=study_session[0]) }}">Edit</a>
+      {% endif %}
+      <a class="button-link secondary" href="{{ url_for('confirm_cancel_session', session_id=study_session[0]) }}">Cancel</a>
+    </div>
+  {% endif %}
+
   {% if study_session[10] == 'cancelled' %}
     <p class="session-status">Cancelled</p>
   {% elif study_session[11] %}

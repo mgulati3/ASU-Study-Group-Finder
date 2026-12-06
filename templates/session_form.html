@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+  <h2>{{ heading }}</h2>
+  {% if errors %}
+    <div class="error" role="alert">
+      <ul>
+        {% for message in errors %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  {% if submit_label %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if fixed_course %}
+        <p><strong>Course:</strong> {{ fixed_course[1] }} — {{ fixed_course[2] }}</p>
+      {% else %}
+        <label for="course_id">Course</label>
+        <select id="course_id" name="course_id" required>
+          <option value="">Choose a course</option>
+          {% for course in courses %}
+            <option value="{{ course[0] }}" {% if values.course_id == course[0]|string %}selected{% endif %}>{{ course[1] }} — {{ course[2] }}</option>
+          {% endfor %}
+        </select>
+      {% endif %}
+
+      <label for="topic">Topic</label>
+      <input id="topic" name="topic" value="{{ values.topic }}" required>
+
+      <label for="description">Description (optional)</label>
+      <textarea id="description" name="description" rows="4">{{ values.description }}</textarea>
+
+      <label for="location_id">Location</label>
+      <select id="location_id" name="location_id" required>
+        <option value="">Choose a location</option>
+        {% for location in locations %}
+          <option value="{{ location[0] }}" {% if values.location_id == location[0]|string %}selected{% endif %}>{{ location[1] }}{% if location[2] %}, {{ location[2] }}{% endif %}</option>
+        {% endfor %}
+      </select>
+
+      <label for="start_time">Start time</label>
+      <input id="start_time" name="start_time" type="datetime-local" value="{{ values.start_time }}" required>
+
+      <label for="end_time">End time</label>
+      <input id="end_time" name="end_time" type="datetime-local" value="{{ values.end_time }}" required>
+
+      <label for="max_participants">Maximum participants</label>
+      <input id="max_participants" name="max_participants" type="number" min="1" max="2147483647" value="{{ values.max_participants }}" required>
+
+      <button type="submit">{{ submit_label }}</button>
+    </form>
+  {% endif %}
+{% endblock %}
