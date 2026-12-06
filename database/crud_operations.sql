@@ -1,10 +1,10 @@
 -- CSE 412 Phase 02: ASU Study-Group Finder, revised Part 8B.
 -- Use database asu_study_group_finder in pgAdmin.
--- Do NOT execute the whole file. Run one labelled section at a time, in order.
+-- Run one section at a time, in order.
 -- Verify each result before continuing; stop if anything differs from expectations.
 -- Each INSERT, UPDATE, and DELETE must affect exactly one row.
--- Check both Messages and the returned row. Do not rerun operations blindly.
--- These simple statements rely on manual checks, not automatic business-rule guards.
+-- Check pgAdmin Messages and the returned row before continuing.
+-- Check the business rules before each write.
 -- Ensure no other users or applications change the data during this demonstration.
 
 -- 1A: INSERT before

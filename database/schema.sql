@@ -3,7 +3,7 @@
 -- Foreign keys use PostgreSQL's default NO ACTION behavior.
 -- This file contains schema definitions only; it does not reset existing data.
 
--- Student accounts. The application must store a password hash, not plaintext.
+-- Store password hashes only.
 CREATE TABLE students (
     student_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR NOT NULL,
@@ -11,14 +11,12 @@ CREATE TABLE students (
     password VARCHAR NOT NULL
 );
 
--- Course catalog. Each course code identifies one catalog entry.
 CREATE TABLE courses (
     course_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     course_code VARCHAR NOT NULL UNIQUE,
     course_title VARCHAR NOT NULL
 );
 
--- Meeting locations. A room is optional; no location uniqueness is assumed.
 CREATE TABLE locations (
     location_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     building VARCHAR NOT NULL,
@@ -61,11 +59,10 @@ CREATE TABLE participations (
     PRIMARY KEY (student_id, session_id)
 );
 
--- Later application/transaction logic or database enforcement must ensure:
+-- The app enforces these rules:
 -- * Organizers and participants are enrolled in the session's course.
 -- * The organizer is automatically a participant, counts toward capacity, and cannot leave.
 -- * Every session retains at least one participant, as required by total participation.
 -- * Concurrent joins and capacity edits cannot exceed max_participants.
 -- * Cancelled sessions do not accept new participants.
 -- * New sessions start in the future, and only the organizer may edit or cancel them.
--- These cross-row, time-dependent, and authorization rules are not enforced above.

@@ -3,7 +3,6 @@
 -- available_spots and other display labels are calculated, never stored.
 
 -- Query 1: Browse all study sessions, including cancelled sessions.
--- Show the course, organizer, location, schedule, and status together.
 SELECT
     ss.session_id,
     c.course_code,
@@ -22,9 +21,9 @@ ORDER BY ss.start_time, ss.session_id;
 
 -- Query 2: Summarize session capacity and joining availability.
 -- LEFT JOIN retains sessions even if they have no participation rows.
--- COUNT(p.student_id), rather than COUNT(*), correctly counts zero members.
+-- Count student IDs so empty sessions show zero participants.
 -- Cancellation takes priority over capacity; started sessions are also closed.
--- Arizona local wall time matches the approved timestamp storage convention.
+-- Compare start times in Arizona local time.
 SELECT
     ss.session_id,
     c.course_code,
