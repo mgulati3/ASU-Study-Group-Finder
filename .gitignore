@@ -14,7 +14,8 @@ pgpass.conf
 *.key
 credentials.json
 secrets.json
-/screenshots/
+/screenshots/*
+!/screenshots/final_e2e_*.png
 /database/*.backup
 /database/seed_data.sql
 .phase02-audit
