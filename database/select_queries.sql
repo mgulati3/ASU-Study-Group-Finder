@@ -55,5 +55,4 @@ JOIN enrollments AS e
     ON s.student_id = e.student_id
 JOIN courses AS c
     ON e.course_id = c.course_id
-WHERE s.email = 'cse412.demo.student01@asu.edu'
-ORDER BY c.course_code;
+WHERE s.email = 'cse412.demo.student01@asu.edu' ORDER BY c.course_code;
