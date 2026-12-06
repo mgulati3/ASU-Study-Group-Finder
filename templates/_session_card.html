@@ -5,7 +5,7 @@
     {{ study_session[4] }}{% if study_session[5] %}, {{ study_session[5] }}{% endif %}<br>
     Organized by {{ study_session[3] }}
   </p>
-  <p>
+  <p class="session-counts">
     {{ study_session[9] }} / {{ study_session[8] }} participants<br>
     {% if study_session[10] == 'cancelled' or study_session[14] %}
       {% set available_places = 0 %}

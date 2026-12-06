@@ -35,12 +35,22 @@ main {
 }
 
 h2 {
-  margin-top: 2rem;
+  margin: 0 0 0.75rem;
+  line-height: 1.25;
+}
+
+main > section {
+  margin-block-start: 1.75rem;
+}
+
+main a:not(.button-link) {
+  color: var(--maroon);
 }
 
 form {
   display: grid;
   gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
   max-width: 26rem;
 }
 
@@ -52,6 +62,7 @@ input:not([type="hidden"]),
 select,
 textarea {
   width: 100%;
+  min-width: 0;
   margin-bottom: 0.5rem;
   padding: 0.65rem 0.75rem;
   border: 1px solid #777;
@@ -59,10 +70,11 @@ textarea {
   font: inherit;
 }
 
-button {
-  justify-self: start;
+button,
+.button-link {
+  display: inline-block;
   padding: 0.65rem 1.25rem;
-  border: 0;
+  border: 1px solid var(--maroon);
   border-radius: 0.3rem;
   color: white;
   background: var(--maroon);
@@ -71,18 +83,16 @@ button {
   cursor: pointer;
 }
 
+button {
+  justify-self: start;
+}
+
 .button-link {
-  display: inline-block;
-  padding: 0.65rem 1.25rem;
-  border-radius: 0.3rem;
-  color: white;
-  background: var(--maroon);
-  font-weight: 600;
   text-decoration: none;
 }
 
+button.secondary,
 .button-link.secondary {
-  border: 1px solid var(--maroon);
   color: var(--maroon);
   background: white;
 }
@@ -95,9 +105,13 @@ button {
   margin-bottom: 1rem;
 }
 
-.course-filter a {
-  margin-inline-start: 0.75rem;
-  color: var(--maroon);
+.dashboard-actions,
+.course-filter > div,
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .session-list {
@@ -110,6 +124,7 @@ button {
   padding: 1rem;
   border: 1px solid #ccc;
   border-radius: 0.4rem;
+  overflow-wrap: anywhere;
 }
 
 .session-card h3,
@@ -117,25 +132,22 @@ button {
   margin-top: 0;
 }
 
+.session-counts,
 .session-status {
   font-weight: 600;
 }
 
+.session-card > :last-child {
+  margin-bottom: 0;
+}
+
 .session-actions {
-  display: flex;
-  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
 .error ul {
   margin: 0;
   padding-left: 1.25rem;
-}
-
-button.secondary {
-  border: 1px solid var(--maroon);
-  color: var(--maroon);
-  background: white;
 }
 
 :focus-visible {

@@ -4,11 +4,13 @@
   {% if student_name %}
     <h2>Welcome, {{ student_name }}</h2>
   {% endif %}
-  <form class="compact-form" method="post" action="{{ url_for('logout') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <button type="submit">Logout</button>
-  </form>
-  <p><a class="button-link" href="{{ url_for('create_session') }}">Create study session</a></p>
+  <div class="dashboard-actions">
+    <form class="compact-form" method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Logout</button>
+    </form>
+    <a class="button-link" href="{{ url_for('create_session') }}">Create study session</a>
+  </div>
 
   {% if student_name %}
     <section aria-labelledby="enrolled-heading">
