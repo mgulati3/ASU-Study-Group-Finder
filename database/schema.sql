@@ -1,7 +1,7 @@
 -- ASU Study-Group Finder: CSE 412 Phase 02, Part 3.
 -- PostgreSQL 18 schema based on the Phase 01 ER diagram.
 -- Foreign keys use PostgreSQL's default NO ACTION behavior.
--- This file contains schema definitions only; it does not reset existing data.
+-- This file contains schema definitions only and it does not reset existing data
 
 -- Store password hashes only.
 CREATE TABLE students (
@@ -23,9 +23,10 @@ CREATE TABLE locations (
     room VARCHAR
 );
 
--- Each session has exactly one course, organizer, and location.
+-- Each session has exactly 1 course, organizer as well as location.
 -- These foreign keys are not UNIQUE: each referenced entity may have many sessions.
--- available_spots is derived from capacity and current participations, not stored.
+-- available_spots is derived from capacity and current participations not stored.
+
 CREATE TABLE study_sessions (
     session_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     course_id INTEGER NOT NULL REFERENCES courses (course_id),
@@ -43,7 +44,7 @@ CREATE TABLE study_sessions (
 );
 
 -- Enrolls in: many-to-many association between students and courses.
--- The composite key prevents duplicate enrollment in the same course.
+-- The composite key prevents duplicate enrollment in the same course
 CREATE TABLE enrollments (
     student_id INTEGER NOT NULL REFERENCES students (student_id),
     course_id INTEGER NOT NULL REFERENCES courses (course_id),
@@ -59,10 +60,6 @@ CREATE TABLE participations (
     PRIMARY KEY (student_id, session_id)
 );
 
--- The app enforces these rules:
--- * Organizers and participants are enrolled in the session's course.
--- * The organizer is automatically a participant, counts toward capacity, and cannot leave.
--- * Every session retains at least one participant, as required by total participation.
--- * Concurrent joins and capacity edits cannot exceed max_participants.
--- * Cancelled sessions do not accept new participants.
--- * New sessions start in the future, and only the organizer may edit or cancel them.
+-- The app checks course enrollment, session times, capacity and permissions.
+-- Organizers are participants, count toward capacity and cannot leave.
+-- Cancelled sessions cannot accept new participants.
